@@ -1,0 +1,83 @@
+{
+  "config": {
+    "clusters": 3,
+    "epochs": 80,
+    "hidden": 16,
+    "limit_services": 80,
+    "seeds": [
+      7,
+      19,
+      42
+    ]
+  },
+  "input_sha256": "982fa41bf5032698f90ce5b4bf03b1739fa1b89c1561666942f2ce615df3a6d3",
+  "project": "hsr_network",
+  "runs": [
+    {
+      "metrics": {
+        "degree_ndcg": 0.2653407078964641,
+        "features_modularity": 0.15130165639663068,
+        "gcn_modularity": 0.4476016168240149,
+        "impact_mae": 0.08177787065505981,
+        "impact_ndcg": 0.2019899497354206,
+        "mean_control_mae": 0.09589650481939316
+      },
+      "seed": 7
+    },
+    {
+      "metrics": {
+        "degree_ndcg": 0.3973125926614878,
+        "features_modularity": 0.15159845101475491,
+        "gcn_modularity": 0.41872774040364064,
+        "impact_mae": 0.07657924294471741,
+        "impact_ndcg": 0.2117690403486429,
+        "mean_control_mae": 0.08377175778150558
+      },
+      "seed": 19
+    },
+    {
+      "metrics": {
+        "degree_ndcg": 0.23074717837890074,
+        "features_modularity": 0.14190316015602913,
+        "gcn_modularity": 0.4368251455706937,
+        "impact_mae": 0.08477345108985901,
+        "impact_ndcg": 0.5544325099061412,
+        "mean_control_mae": 0.08537596464157104
+      },
+      "seed": 42
+    }
+  ],
+  "runtime": {
+    "device": "CPU",
+    "python": "3.11",
+    "system": "Windows",
+    "torch": "2.2.1"
+  },
+  "schema": 1,
+  "summary": {
+    "degree_ndcg": {
+      "mean": 0.2978001596456175,
+      "sd": 0.07176917311619792
+    },
+    "features_modularity": {
+      "mean": 0.1482677558558049,
+      "sd": 0.0045020795622719425
+    },
+    "gcn_modularity": {
+      "mean": 0.4343848342661164,
+      "sd": 0.011913340542775198
+    },
+    "impact_mae": {
+      "mean": 0.08104352156321208,
+      "sd": 0.003385332403472313
+    },
+    "impact_ndcg": {
+      "mean": 0.3227304999967349,
+      "sd": 0.1638866960237049
+    },
+    "mean_control_mae": {
+      "mean": 0.08834807574748993,
+      "sd": 0.005377574174454231
+    }
+  }
+}

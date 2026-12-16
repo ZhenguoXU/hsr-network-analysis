@@ -1,0 +1,83 @@
+{
+  "config": {
+    "clusters": 3,
+    "epochs": 4,
+    "hidden": 16,
+    "limit_services": 0,
+    "seeds": [
+      7,
+      19,
+      42
+    ]
+  },
+  "input_sha256": "builtin-v1",
+  "project": "hsr_network",
+  "runs": [
+    {
+      "metrics": {
+        "degree_ndcg": 0.0,
+        "features_modularity": -0.008844953173777339,
+        "gcn_modularity": 0.2424557752341311,
+        "impact_mae": 0.43716832995414734,
+        "impact_ndcg": 0.0,
+        "mean_control_mae": 0.03076923079788685
+      },
+      "seed": 7
+    },
+    {
+      "metrics": {
+        "degree_ndcg": 1.0,
+        "features_modularity": -0.008844953173777342,
+        "gcn_modularity": 0.24349635796045782,
+        "impact_mae": 0.33291444182395935,
+        "impact_ndcg": 0.4306765580733929,
+        "mean_control_mae": 0.10000000149011612
+      },
+      "seed": 19
+    },
+    {
+      "metrics": {
+        "degree_ndcg": 0.0,
+        "features_modularity": -0.008844953173777339,
+        "gcn_modularity": 0.2424557752341311,
+        "impact_mae": 0.3435440957546234,
+        "impact_ndcg": 0.0,
+        "mean_control_mae": 0.03076923079788685
+      },
+      "seed": 42
+    }
+  ],
+  "runtime": {
+    "device": "CPU",
+    "python": "3.11",
+    "system": "Windows",
+    "torch": "2.2.1"
+  },
+  "schema": 1,
+  "summary": {
+    "degree_ndcg": {
+      "mean": 0.3333333333333333,
+      "sd": 0.4714045207910317
+    },
+    "features_modularity": {
+      "mean": -0.00884495317377734,
+      "sd": 1.635512977795599e-18
+    },
+    "gcn_modularity": {
+      "mean": 0.24280263614290667,
+      "sd": 0.0004905354014474788
+    },
+    "impact_mae": {
+      "mean": 0.37120895584424335,
+      "sd": 0.04684176669312067
+    },
+    "impact_ndcg": {
+      "mean": 0.14355885269113097,
+      "sd": 0.2030228764745187
+    },
+    "mean_control_mae": {
+      "mean": 0.05384615436196327,
+      "sd": 0.03263569828216414
+    }
+  }
+}

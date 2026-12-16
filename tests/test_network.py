@@ -1,6 +1,7 @@
 import pytest
-from hsr_network.network import build_graph, indicators, sample
+
 from hsr_network.communities import convert_to_data, detect
+from hsr_network.network import build_graph, indicators, sample
 
 
 def test_routes_do_not_connect_across_train_boundaries():

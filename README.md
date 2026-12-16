@@ -1,38 +1,50 @@
 # High-speed rail network analysis
 
-把按车次排列的停站记录转换成城市网络，用图卷积学习城市表示，再观察哪些城市具有相似的连接结构。
+[![CPU checks](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml)
+
+同一张高铁网络上，比较 GCN 与原始结构特征的社区划分，并在留出的城市上检验节点影响估计。
 
 Build city graphs from train stops and explore structural communities with a GCN.
 
-[![CPU checks](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml)
+[核心模型](src/hsr_network/communities.py) · [实验实现](src/hsr_network/study.py) · [复验指南](REPRODUCE.md) · [基础示例](QUICKSTART.md) · [关键测试](tests/test_disruption.py)
 
-## 快速运行
+## 从停站表识别城市社区与关键节点
 
-在仓库根目录使用 Python 3.11 虚拟环境。以下命令安装 CPU 版 PyTorch，运行示例并执行测试。无需下载研究数据或预训练权重。
+**铁路停站表**
+
+取输入表中最先出现的 80 个车次，每个车次保留所有停站，共 149 座城市、266 条城际边。下表是当前实现的独立实验结果，训练 80 轮，使用 7、19、42 三个种子。数值为跨种子均值和总体标准差。
+
+| 指标 | 均值 | 标准差 |
+| --- | ---: | ---: |
+| GCN 社区模块度 | 0.4344 | 0.0119 |
+| 原始特征模块度 | 0.1483 | 0.0045 |
+| 留出城市影响 MAE | 0.0810 | 0.0034 |
+| 均值基线 MAE | 0.0883 | 0.0054 |
+| 影响排序 NDCG | 0.3227 | 0.1639 |
+| 度排序 NDCG | 0.2978 | 0.0718 |
+
+本次样本上 GCN 划分的模块度更高，节点影响估计与均值基线的差距较小。影响标签按删点后可达性重新定义，与旧脚本的矩阵伪逆指标不同。排序取前十名或全部留出节点中较小者。若留出集影响全为零，排序分数记为零并同时报告非零目标数。
+
+[查看逐种子记录](benchmarks/case.json) · [数据要求与评估口径](REPRODUCE.md)
+
+## 从安装到复验
+
+在仓库根目录使用干净的 Python 3.11 虚拟环境。以下命令使用内置的城市线路，无需下载研究数据。四轮短训练用于检查数值可复现性。上表的实际数据实验另见[完整命令](REPRODUCE.md)。
 
 ```bash
 python -m pip install torch==2.2.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e ".[dev]"
-python -m hsr_network --input examples/stops.csv --clusters 2 --epochs 10
+python -m pip install -c constraints-cpu.txt -e ".[dev]"
 python -m pytest -q
+python -m hsr_network.research --epochs 4 --seeds 7 19 42 --out outputs/reference
+python -m hsr_network.research --out outputs/reference --verify
 ```
 
-## 从停站表到城市网络
+训练保存每个种子的模型与 `report.json`。最后一条命令在新进程中加载检查点，重新计算评估结果，发生偏差时以非零状态退出。要与已提交的[数值基准](benchmarks/reference.json)核对，可在最后一条命令末尾加 `--reference benchmarks/reference.json`。
 
-[示例 CSV](examples/stops.csv) 每行有 `train` 和 `city` 两列。一趟车必须使用唯一标识，同一车次内的行序就是停站顺序。两趟车的记录可以交错出现。输入缺少 `city` 时，程序还支持从 `id_EN` 去掉常见的拼音车站后缀。存在歧义的站名请先做城市映射。
+## 研究范围
 
-1. [建图](src/hsr_network/network.py) 先按车次分组。相邻两站位于不同城市时连一条无向边，多趟列车经过同一区间只保留一条边。图中保留途经车次集合。
-2. [表示学习](src/hsr_network/communities.py) 以度中心性、介数中心性、接近中心性和局部聚类系数作为节点特征。两层 GCN 通过成对相似度损失学习表示，最后用 K-means 聚类。
-3. 输出 JSON 列出城市数、连接数、连通分量、平均度、平均聚类系数、传递性、平均最短路径和各城市的社区标签。图不连通时平均最短路径为 `null`。
+此处记录本仓库的评估协议和本次 CPU 实验。原始研究数据、历史权重与整套论文对照实验未随仓库分发。
 
-示例 CSV 包含 6 座城市和 7 条不同的城际边。省略 `--input` 可运行另一张内置图。`--seed` 控制初始化与聚类，默认取 42。
-
-## 解释范围
-
-图描述班次可达关系。班次频率、客流量和换乘成本均未用作权重。成对损失度量分配相似度落在非边上的比例，包含对角线，内存开销随城市数平方增长。社区编号仅用于区分聚类。
-
-## 相关论文
+## 相关研究
 
 Xu, Z., Li, J., Moulitsas, I., Niu, F. *Analysis of China’s High-Speed Railway Network Using Complex Network Theory and Graph Convolutional Networks*. Big Data and Cognitive Computing, 2025, 9(4), 101.
-
-这里提供城市建图和社区识别的可运行实现。示例采用合成停站记录，原始时刻表和论文图表未随代码分发。
