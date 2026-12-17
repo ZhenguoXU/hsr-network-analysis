@@ -1,6 +1,6 @@
 # 从高铁停站表识别网络社区与关键城市
 
-[![CPU checks](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml/badge.svg)](https://github.com/chrisxu003/hsr-network-analysis/actions/workflows/test.yml)　[停站表示例](examples/stops.csv) · [运行指南](QUICKSTART.md) · [实验协议](REPRODUCE.md)
+[![CPU checks](https://github.com/ZhenguoXU/hsr-network-analysis/actions/workflows/test.yml/badge.svg)](https://github.com/ZhenguoXU/hsr-network-analysis/actions/workflows/test.yml)　[停站表示例](examples/stops.csv) · [运行指南](QUICKSTART.md) · [实验协议](REPRODUCE.md)
 
 *High-speed rail networks · Community detection and node removal*
 
